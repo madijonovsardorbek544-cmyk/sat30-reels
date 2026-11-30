@@ -163,7 +163,11 @@ def build_card():
         cx, cy = (PAD + 46) * S, by + box_h * S // 2
         d.ellipse((cx - 22 * S, cy - 22 * S, cx + 22 * S, cy + 22 * S), outline=(70, 70, 85), width=3 * S)
         d.text((cx, cy + S), letter, font=fl, fill=(40, 40, 55), anchor="mm")
-        if "*" in val or "^" in val:
+        cimg = getattr(cfg, "CHOICE_IMGS", {}).get(letter)
+        if cimg:
+            ci = Image.open(cimg).convert("RGBA"); hh = min(int(ci.height * getattr(cfg, "CHOICE_IMG_SCALE", 0.4) * S), box_h * S - 6 * S)
+            ci = ci.resize((int(ci.width * hh / ci.height), hh), Image.LANCZOS); img.alpha_composite(ci, ((PAD + 100) * S, int(cy - hh / 2)))
+        elif "*" in val or "^" in val:
             mfc = MathFont(40 * S); xx = (PAD + 100) * S
             for wd in parse_markup(val): xx = mfc.draw_word(d, xx, cy + 14 * S, wd, (22, 22, 30)) + mfc.n.getlength(" ")
         else: d.text(((PAD + 100) * S, cy + 2 * S), val, font=fch, fill=(22, 22, 30), anchor="lm")
@@ -434,6 +438,9 @@ def render_shots_scene(sc, t):
         prev, _ = _view(sc, pk["img"], crop); cur = Image.blend(prev, cur, max(0, (t - k["t"]) / 0.35))
     lay = cur.convert("RGBA"); d = ImageDraw.Draw(lay)
     sx = PW / (box[2] - box[0]); sy = sc["_ph"] / (box[3] - box[1])
+    for cv in sc.get("covers", []):
+        if cv["t0"] <= t < cv["t1"] and cv.get("img", k["img"]) == k["img"]:
+            x0, y0, x1, y1 = cv["rect"]; d.rectangle(((x0 - box[0]) * sx, (y0 - box[1]) * sy, (x1 - box[0]) * sx, (y1 - box[1]) * sy), fill=(255, 255, 255))
     for h in sc.get("hl", []):
         if h["t0"] <= t < h["t1"]:
             q = ease_back(min(1, (t - h["t0"]) / 0.35)); x0, y0, x1, y1 = h["rect"]
@@ -441,6 +448,8 @@ def render_shots_scene(sc, t):
             cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2; hw, hh = (X1 - X0) / 2 * (0.6 + 0.4 * q) + 10, (Y1 - Y0) / 2 * (0.6 + 0.4 * q) + 10
             pulse = 0.5 + 0.5 * math.sin((t - h["t0"]) * 6)
             d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), radius=14, outline=h.get("col", (255, 180, 0)) + (255,), width=int(6 + 3 * pulse))
+            if h.get("mark"):
+                fm = font(F_BLACK, int(70 * q)); d.text((cx - hw - 50, cy), h["mark"], font=fm, fill=h.get("col", (255, 180, 0)) + (255,), anchor="mm")
     for k2 in keys:
         w = k2.get("wipe")
         if not w or k2["img"] != k["img"] or t < k2["t"] - 0.01: continue
@@ -501,12 +510,31 @@ def paste_cta(frame, t):
     td.text((W / 2, 262), "sat-platform.onrender.com", font=font(F_B, 36), fill=(200, 195, 235, 255), anchor="mm")
     tmp.putalpha(tmp.getchannel("A").point(lambda v: int(v * p))); ov = Image.alpha_composite(ov, tmp)
     frame.paste(ov, (0, PANEL_Y0 + 70 + int((1 - p) * 80)), ov)
+def paste_timer(frame, t):
+    tm = C.get("timer")
+    if not tm: return
+    t0, t1, secs = tm
+    if t < t0 or t > C["cta"]: return
+    done = t >= t1; v = secs if done else secs * (t - t0) / (t1 - t0)
+    q = min(1, (t - t0) / 0.3); S = 2; w, h = 300, 104
+    ov = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    bg = (20, 120, 70) if done else (25, 25, 32)
+    d.rounded_rectangle((0, 0, w * S - 1, h * S - 1), radius=52 * S, fill=bg + (235,), outline=((60, 230, 140) if done else (255, 225, 90)) + (255,), width=5 * S)
+    cx, cy, r = 54 * S, 52 * S, 30 * S
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=WHITE + (255,), width=5 * S); d.rectangle((cx - 6 * S, cy - r - 12 * S, cx + 6 * S, cy - r - 2 * S), fill=WHITE + (255,))
+    a = -math.pi / 2 + 2 * math.pi * (v % 60) / 60 * 3
+    d.line([(cx, cy), (cx + 0.8 * r * math.cos(a), cy + 0.8 * r * math.sin(a))], fill=(255, 225, 90, 255), width=5 * S)
+    d.text((105 * S, 54 * S), f"0:{int(v):02d}" + (" ✓" if done else ""), font=font(F_BLACK, 52 * S), fill=WHITE + (255,), anchor="lm")
+    ov = ov.resize((w, h), Image.LANCZOS)
+    sc = 1 + (0.08 * math.sin((t - t1) * 8) if done and t - t1 < 1.2 else 0); ov = ov.resize((int(w * sc), int(h * sc)), Image.LANCZOS)
+    ov.putalpha(ov.getchannel("A").point(lambda x: int(x * q)))
+    frame.paste(ov, (CARD_X1 - ov.width - 16, 1840 - 16 - ov.height), ov)
 def render(t):
     frame = HEADER.copy(); hook_ring(frame, t); hook_text(frame, t); paste_card(frame, t); hook_extra(frame, t)
     for sc in C["scenes"]:
         lay = scene_layer(sc, t)
         if lay is not None: frame.paste(lay, (CARD_X0, PANEL_Y0), lay)
-    paste_burst(frame, t); paste_cta(frame, t); paste_progress(frame, t)
+    paste_timer(frame, t); paste_burst(frame, t); paste_cta(frame, t); paste_progress(frame, t)
     if t > TOTAL - 0.4: frame = Image.blend(Image.new("RGB", frame.size, INK), frame, max(0.0, (TOTAL - t) / 0.4))
     return frame
 def build_audio(path):
