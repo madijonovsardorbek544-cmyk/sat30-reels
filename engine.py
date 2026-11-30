@@ -404,8 +404,14 @@ def _view(sc, img, crop):
     x0, y0, x1, y1 = crop; src = sc["_imgs"][img]
     ph = sc["_ph"]; cw, ch = x1 - x0, y1 - y0; s = min(PW / cw, (ph - 110) / ch)
     vw, vh = PW / s, ph / s; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    cy = cy + 55 / s; box = (cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2)
+    if sc.get("align") == "top": cy = y0 + vh / 2 - 24 / s; cx = x0 + vw / 2 if PW / s > cw else cx
+    else: cy = cy + 55 / s
+    box = (cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2)
     out = src.transform((PW, ph), Image.EXTENT, box, Image.BICUBIC, fillcolor=(255, 255, 255)).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
+    if sc.get("clip"):
+        d = ImageDraw.Draw(out); X0, Y0 = (x0 - box[0]) * s, (y0 - box[1]) * s; X1, Y1 = (x1 - box[0]) * s, (y1 - box[1]) * s
+        for r in ((0, 0, PW, Y0), (0, Y1, PW, ph), (0, 0, X0, ph), (X1, 0, PW, ph)):
+            if r[2] > r[0] and r[3] > r[1]: d.rectangle(r, fill=(255, 255, 255))
     return out, box
 def render_shots_scene(sc, t):
     keys = sc["keys"]; i = max([j for j, k in enumerate(keys) if k["t"] <= t] or [0]); k = keys[i]; pk = keys[i - 1] if i > 0 else k
