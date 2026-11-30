@@ -123,6 +123,9 @@ def build_card():
     for pi, para in enumerate(cfg.QUESTION.split("|")):
         ls = wrap_words(mf, parse_markup(para), PW - 2 * PAD); lines += ls; cflags += [pi == 0 and "|" in cfg.QUESTION] * len(ls)
     tab = getattr(cfg, "TABLE", None); tabo = (len(tab) * 46 + 24) if tab else 0
+    qimg = getattr(cfg, "QIMG", None)
+    if qimg:
+        qi = Image.open(qimg).convert("RGBA"); qw = min(PW - 2 * PAD, int(qi.width * getattr(cfg, "QIMG_H", 150) / qi.height)); qi = qi.resize((qw, int(qi.height * qw / qi.width)), Image.LANCZOS); tabo = qi.height + 30
     line_h = int(FS * 1.48); q_h = len(lines) * line_h; box_h, gap = 70, 14; ch_h = (4 * box_h + 3 * gap) if cfg.CHOICES else box_h
     card_h = PAD + tabo + q_h + 26 + ch_h + PAD - 6; cw = PW; S = 2
     img = Image.new("RGBA", (cw * S, card_h * S), (0, 0, 0, 0))
@@ -133,7 +136,9 @@ def build_card():
     inner = Image.new("L", img.size, 0)
     ImageDraw.Draw(inner).rounded_rectangle((7 * S, 7 * S, cw * S - 8 * S, card_h * S - 8 * S), radius=38 * S, fill=255)
     img.paste(Image.new("RGBA", img.size, PAPER + (255,)), (0, 0), inner)
-    d = ImageDraw.Draw(img); mfS = MathFont(FS * S); y = (PAD + tabo + int(FS * 0.95)) * S; geo = {}
+    d = ImageDraw.Draw(img); mfS = MathFont(FS * S); y = (PAD + tabo + int(FS * 0.95)) * S; geo = {"words": []}
+    if qimg:
+        q2 = qi.resize((qi.width * S, qi.height * S), Image.LANCZOS); img.alpha_composite(q2, ((cw * S - q2.width) // 2, PAD * S - 6 * S))
     if tab:
         cwid, rh = 170, 46
         for ri, row in enumerate(tab):
@@ -146,7 +151,7 @@ def build_card():
         if cflags[li]:
             tot = sum(mfS.word_w(w) for w in ln) + mfS.n.getlength(" ") * (len(ln) - 1); x = (cw * S - tot) / 2
         for wd in ln:
-            x = mfS.draw_word(d, x, y, wd, (22, 22, 30)); x += mfS.n.getlength(" ")
+            x0w = x; x = mfS.draw_word(d, x, y, wd, (22, 22, 30)); geo["words"].append((li, x0w / S, x / S, y / S)); x += mfS.n.getlength(" ")
         y += line_h * S
     by = (PAD + tabo + q_h + 26) * S; fch = font(F_SERIF, 40 * S); fl = font(F_B, 30 * S); geo["choice_boxes"] = {}
     if not cfg.CHOICES:
@@ -243,6 +248,13 @@ def paste_card(frame, t):
     p = ease_out((t - tin) / 0.55); y = CARD_Y0 - SH_PAD + int((1 - p) * 260); layer = CARD_SH
     if p < 1: layer = layer.copy(); layer.putalpha(layer.getchannel("A").point(lambda v: int(v * p)))
     frame.paste(layer, (CARD_X0 - SH_PAD, y), layer)
+    circ = getattr(cfg, "CIRCLE", None)
+    if circ and p >= 1 and t >= circ[2]:
+        ws = GEO["words"][circ[0]:circ[1] + 1]; x0, x1 = ws[0][1], ws[-1][2]; yb = ws[0][3]; fs = cfg.CARD_FS
+        cx, cy = CARD_X0 + (x0 + x1) / 2, CARD_Y0 + yb - fs * 0.32; rx, ry = (x1 - x0) / 2 + 12, fs * 0.78
+        pr = min(1, (t - circ[2]) / 0.7); n = max(2, int(60 * pr)); dd = ImageDraw.Draw(frame)
+        pts = [(cx + rx * math.cos(-2.2 + 2 * math.pi * 1.08 * k / 60) * (1 + 0.04 * math.sin(k / 5)), cy + ry * math.sin(-2.2 + 2 * math.pi * 1.08 * k / 60)) for k in range(n)]
+        dd.line(pts, fill=(40, 90, 230), width=7, joint="curve")
     if t >= C["ans"] and p >= 1:
         q = ease_out((t - C["ans"]) / 0.4); bx0, by0, bx1, by1 = GEO["choice_boxes"][cfg.ANS if cfg.CHOICES else "box"]
         x0, y0 = CARD_X0 + bx0, CARD_Y0 + by0; w, h = int(bx1 - bx0), int(by1 - by0); S = 2
