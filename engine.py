@@ -449,7 +449,7 @@ def render_shots_scene(sc, t):
             pulse = 0.5 + 0.5 * math.sin((t - h["t0"]) * 6)
             d.rounded_rectangle((cx - hw, cy - hh, cx + hw, cy + hh), radius=14, outline=h.get("col", (255, 180, 0)) + (255,), width=int(6 + 3 * pulse))
             if h.get("mark"):
-                fm = font(F_BLACK, int(70 * q)); d.text((cx - hw - 50, cy), h["mark"], font=fm, fill=h.get("col", (255, 180, 0)) + (255,), anchor="mm")
+                fm = font(F_BLACK, int(70 * q)); d.text(((cx + hw + 50) if h.get("mark_right") else (cx - hw - 50), cy), h["mark"], font=fm, fill=h.get("col", (255, 180, 0)) + (255,), anchor="mm")
     for k2 in keys:
         w = k2.get("wipe")
         if not w or k2["img"] != k["img"] or t < k2["t"] - 0.01: continue
