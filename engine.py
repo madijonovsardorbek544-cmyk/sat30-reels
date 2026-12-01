@@ -2,7 +2,7 @@
 """SAT in 30 Seconds - scene-based reel engine. usage: python3 -I engine.py <reel_dir> stills|video"""
 import math, subprocess, sys, os, json
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import ImageChops, Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.abspath(sys.argv[1]); MODE = sys.argv[2]
@@ -530,6 +530,31 @@ def paste_timer(frame, t):
     ov.putalpha(ov.getchannel("A").point(lambda x: int(x * q)))
     frame.paste(ov, (CARD_X1 - ov.width - 16, 1840 - 16 - ov.height), ov)
 def render(t):
+    co = C.get("cold")
+    if co and t < co["end"]:
+        if t < co["freeze_end"]: src = co["freeze"]
+        else:
+            u = (t - co["freeze_end"]) / (co["end"] - co["freeze_end"]); src = co["freeze"] + (co["target"] - co["freeze"]) * (u * u * (3 - 2 * u))
+        frame = render_core(src)
+        if t >= co["freeze_end"]:
+            r, g, b = frame.split(); r = ImageChops.offset(r, 10, 0); b = ImageChops.offset(b, -10, 0); frame = Image.merge("RGB", (r, g, b))
+            sl = Image.new("RGBA", frame.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sl)
+            for yy in range(0, H, 6): sd.line([(0, yy), (W, yy)], fill=(0, 0, 0, 70), width=2)
+            jit = int(40 * math.sin(t * 37)); sd.rectangle((0, 900 + jit, W, 930 + jit), fill=(255, 255, 255, 40))
+            frame = Image.alpha_composite(frame.convert("RGBA"), sl)
+            cp = Image.new("RGBA", (420, 120), (0, 0, 0, 0)); cd = ImageDraw.Draw(cp); cd.rounded_rectangle((0, 0, 419, 119), radius=60, fill=(10, 10, 14, 220))
+            if int(t * 6) % 2 == 0: cd.polygon([(70, 60), (110, 32), (110, 88)], fill=WHITE + (255,)); cd.polygon([(115, 60), (155, 32), (155, 88)], fill=WHITE + (255,))
+            cd.text((185, 62), "REWIND", font=font(F_BLACK, 56), fill=WHITE + (255,), anchor="lm"); frame.alpha_composite(cp, (W // 2 - 210, PANEL_Y0 + 120)); frame = frame.convert("RGB")
+        else:
+            q = min(1, t / 0.35); ov = Image.new("RGBA", (W, 420), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+            od.rounded_rectangle((40, 0, W - 40, 419), radius=40, fill=(10, 10, 14, int(225 * q)))
+            for i, (txt, col) in enumerate(co["lines"]):
+                fz = int(130 * (0.6 + 0.4 * ease_back(min(1, max(0, (t - 0.15 * i) / 0.35))))) if t > 0.15 * i else 1
+                od.text((W // 2, 120 + i * 175), txt, font=font(F_BLACK, max(1, fz)), fill=COL[col] + (255,), anchor="mm")
+            frame.paste(ov, (0, PANEL_Y0 + 140), ov)
+        return frame
+    return render_core(t)
+def render_core(t):
     frame = HEADER.copy(); hook_ring(frame, t); hook_text(frame, t); paste_card(frame, t); hook_extra(frame, t)
     for sc in C["scenes"]:
         lay = scene_layer(sc, t)
@@ -550,6 +575,8 @@ def build_audio(path):
     for sc in C["scenes"]:
         add("anoisesrc=d=0.35:c=pink:a=0.5,highpass=f=500,afade=t=in:d=0.15,afade=t=out:st=0.15:d=0.2", sc["t0"], 0.35)
     add("aevalsrc='0.6*sin(2*PI*(300*t+700*t*t))':d=0.7,afade=t=in:d=0.3", A - 0.7, 0.18)
+    if C.get("cold"):
+        co = C["cold"]; add("aevalsrc='0.5*sin(2*PI*(1400*t-500*t*t))*(0.6+0.4*sin(2*PI*28*t))':d=%.2f,afade=t=out:st=%.2f:d=0.25" % (co["end"] - co["freeze_end"], max(0.05, co["end"] - co["freeze_end"] - 0.25)), co["freeze_end"], 0.22)
     add("sine=f=60:d=0.5,afade=t=out:st=0.05:d=0.45", A, 0.9)
     add("aevalsrc='0.5*sin(2*PI*1046*t)+0.35*sin(2*PI*1568*t)+0.25*sin(2*PI*2093*t)':d=1.2,afade=t=out:st=0.05:d=1.15", A + 0.05, 0.35)
     add("anoisesrc=d=0.8:c=white:a=0.5,highpass=f=3000,afade=t=out:st=0.05:d=0.75", A, 0.25)
