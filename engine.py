@@ -553,7 +553,14 @@ def render(t):
                 od.text((W // 2, 120 + i * 175), txt, font=font(F_BLACK, max(1, fz)), fill=COL[col] + (255,), anchor="mm")
             frame.paste(ov, (0, PANEL_Y0 + 140), ov)
         return frame
-    return render_core(t)
+    return punch(render_core(t), t)
+def punch(frame, t):
+    for p0 in C.get("punches", []):
+        d = t - p0
+        if 0 <= d < 0.3:
+            z = 1 + 0.07 * (1 - d / 0.3) ** 2; w, h = int(W / z), int(H / z)
+            return frame.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BICUBIC)
+    return frame
 def render_core(t):
     frame = HEADER.copy(); hook_ring(frame, t); hook_text(frame, t); paste_card(frame, t); hook_extra(frame, t)
     for sc in C["scenes"]:
