@@ -26,6 +26,19 @@
         "facebook": true,
         "youtube": false
       }
+    },
+    {
+      "name": "Desmos Trick #10 (YouTube only; IG/FB scheduled Dec 8 19:30)",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/024b-desmos-trick-10-final.mp4",
+      "youtube": {
+        "title": "SAT Parabola Table Solved With ONE Desmos Trick 🤯 Desmos Trick #10",
+        "text": "Desmos Trick #10: type the table, pick Quadratic Regression, Desmos finds f(x) = -3x^2 + 66x - 357 (R^2 = 1, it hits every point). Then type f(k) ~ k - 7 with the tilde, and Desmos finds k = 10. Check: f(10) = 3 and 10 - 7 = 3. The curve and the line cross twice (10 and 11.67), but k must be a whole number, so k = 10.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
+      },
+      "done": {
+        "instagram": true,
+        "facebook": true,
+        "youtube": false
+      }
     }
   ]
 }
