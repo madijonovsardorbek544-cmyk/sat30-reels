@@ -501,6 +501,7 @@ def paste_burst(frame, t):
         fl = Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - ta / 0.3)))); frame.paste(fl, (0, 0), fl)
 def paste_cta(frame, t):
     if t < C["cta"]: return
+    if C.get("end2"): return paste_end2(frame, t)
     p = ease_out((t - C["cta"]) / 0.4); ov = Image.new("RGBA", (W, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     d.rounded_rectangle((50, 0, W - 50, 300), radius=44, fill=(14, 10, 36, int(245 * p)), outline=(255, 70, 165, int(255 * p)), width=5)
     f1, f2 = font(F_BLACK, 66), font(F_XB, 44); tmp = Image.new("RGBA", ov.size, (0, 0, 0, 0)); td = ImageDraw.Draw(tmp)
@@ -510,6 +511,63 @@ def paste_cta(frame, t):
     td.text((W / 2, 262), "sat-platform.onrender.com", font=font(F_B, 36), fill=(200, 195, 235, 255), anchor="mm")
     tmp.putalpha(tmp.getchannel("A").point(lambda v: int(v * p))); ov = Image.alpha_composite(ov, tmp)
     frame.paste(ov, (0, PANEL_Y0 + 70 + int((1 - p) * 80)), ov)
+def _pop(t, t0, d=0.35):
+    return 0.0 if t < t0 else ease_back(min(1, (t - t0) / d))
+def _pill(d, box, fill, outline=None, width=6, r=None):
+    x0, y0, x1, y1 = box; d.rounded_rectangle(box, radius=r or (y1 - y0) // 2, fill=fill, outline=outline, width=width)
+def _scaled_paste(frame, img, cx, cy, sc):
+    if sc <= 0.02: return
+    im = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))), Image.LANCZOS)
+    frame.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+def paste_end2(frame, t):
+    E = C["end2"]; cta = C["cta"]
+    if t < cta: return
+    tf = E["t_follow"]; y0 = PANEL_Y0 + 30
+    if t < tf:
+        # poll: DID YOU GET IT?
+        q = _pop(t, cta)
+        tt = Image.new("RGBA", (W, 170), (0, 0, 0, 0)); td = ImageDraw.Draw(tt)
+        wob = 1 + 0.04 * math.sin((t - cta) * 7)
+        td.text((W // 2, 85), "DID YOU GET IT?", font=font(F_BLACK, 104), fill=COL["YELLOW"] + (255,), anchor="mm", stroke_width=6, stroke_fill=(20, 10, 40, 255))
+        _scaled_paste(frame, tt, W // 2, y0 + 95, q * wob)
+        for key, label, col, cx in (("t_yes", "YES  " + E["answer"], COL["GREEN"], W // 2 - 225), ("t_no", "NO", PINK, W // 2 + 225)):
+            t0 = E[key]; p = _pop(t, t0)
+            if p <= 0: continue
+            active = t0 <= t < (E["t_no"] if key == "t_yes" else tf)
+            b = Image.new("RGBA", (420, 190), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+            _pill(bd, (6, 6, 414, 184), col + (255,), outline=WHITE + (255,), width=8, r=46)
+            bd.text((210, 95), ("✓ " if key == "t_yes" else "✗ ") + label, font=font(F_BLACK, 74), fill=WHITE + (255,), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 120))
+            sc = p * (1 + (0.07 * abs(math.sin((t - t0) * 9)) if active else 0)) * (1.0 if active or t < t0 + 0.4 else 0.88)
+            _scaled_paste(frame, b, cx, y0 + 330, sc)
+        if t >= E["t_yes"]:
+            a = Image.new("RGBA", (W, 220), (0, 0, 0, 0)); ad = ImageDraw.Draw(a)
+            ad.text((W // 2, 60), "COMMENT BELOW", font=font(F_BLACK, 70), fill=WHITE + (255,), anchor="mm")
+            by = 120 + 22 * abs(math.sin((t - E["t_yes"]) * 6))
+            ad.polygon([(W // 2 - 50, by), (W // 2 + 50, by), (W // 2, by + 70)], fill=COL["CYAN"] + (255,))
+            frame.paste(a, (0, y0 + 500), a)
+        return
+    # follow + locked next trick
+    q = _pop(t, tf, 0.4); u = t - tf
+    shake = int(14 * math.sin(u * 60) * max(0, 1 - u / 0.35))
+    b = Image.new("RGBA", (760, 230), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+    _pill(bd, (8, 8, 752, 222), PINK + (255,), outline=WHITE + (255,), width=10)
+    bd.text((380, 115), "+ FOLLOW", font=font(F_BLACK, 112), fill=WHITE + (255,), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, 110))
+    _scaled_paste(frame, b, W // 2 + shake, y0 + 150, q * (1 + 0.06 * abs(math.sin(u * 7))))
+    if u > 0.25:
+        h = Image.new("RGBA", (W, 120), (0, 0, 0, 0)); hd = ImageDraw.Draw(h)
+        hd.text((W // 2, 60), "@sat30.uz", font=font(F_BLACK, 80), fill=COL["CYAN"] + (255,), anchor="mm")
+        frame.paste(h, (0, y0 + 300), h)
+    t2 = tf + E.get("lock_delay", 1.2); p2 = _pop(t, t2)
+    if p2 > 0:
+        c = Image.new("RGBA", (1000, 300), (0, 0, 0, 0)); cd = ImageDraw.Draw(c)
+        _pill(cd, (6, 6, 994, 294), (14, 10, 36, 245), outline=COL["YELLOW"] + (255,), width=6, r=40)
+        lx, ly = 105, 160; cd.arc((lx - 42, ly - 100, lx + 42, ly - 10), 180, 360, fill=COL["YELLOW"] + (255,), width=14)
+        cd.rounded_rectangle((lx - 60, ly - 45, lx + 60, ly + 70), radius=14, fill=COL["YELLOW"] + (255,))
+        cd.ellipse((lx - 12, ly - 2, lx + 12, ly + 22), fill=(14, 10, 36, 255))
+        cd.text((570, 105), "DESMOS " + E["next"], font=font(F_BLACK, 76), fill=WHITE + (255,), anchor="mm")
+        flash = int(255 * (0.55 + 0.45 * abs(math.sin((t - t2) * 5))))
+        cd.text((570, 205), "UNLOCKS TOMORROW", font=font(F_BLACK, 58), fill=COL["YELLOW"][:3] + (flash,), anchor="mm")
+        _scaled_paste(frame, c, W // 2, y0 + 600, p2)
 def paste_timer(frame, t):
     tm = C.get("timer")
     if not tm: return
