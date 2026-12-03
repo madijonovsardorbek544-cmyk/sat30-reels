@@ -1,0 +1,14 @@
+{
+  "_readme": "Approved reels waiting for Buffer space. The daily scheduled task moves items into free slots (13:00 and 19:30 Asia/Tashkent) and marks each channel done. Only reels the owner approved with 'ok' are added here.",
+  "items": [
+    {
+      "name": "Desmos Trick #8 (YouTube only; IG/FB already scheduled Dec 7 19:30)",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/022b-desmos-trick-8-your-method.mp4",
+      "youtube": {
+        "title": "Scary SAT Exponents Vanish in Desmos 🤯 Desmos Trick #8",
+        "text": "Desmos Trick #8: pick any a, b bigger than 87, type q(639) ~ h and q(−621) ~ k. Desmos shows h = k because 639 and −621 are both 630 away from 9. So h − k = 0, and 9(−639)^0 + 621(9)^0 = 9 + 621 = 630.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
+      },
+      "done": {"instagram": true, "facebook": true, "youtube": false}
+    }
+  ]
+}
