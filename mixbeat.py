@@ -1,4 +1,4 @@
-# Adds a quiet 124 BPM beat under the voice (ducked by sidechain) plus bass hits. usage: mixbeat.py in.mp4 out.mp4 hit1,hit2,...
+# Adds bass hits (and, unless --nobeat, a quiet 124 BPM beat) under the voice (ducked by sidechain) plus bass hits. usage: mixbeat.py in.mp4 out.mp4 hit1,hit2,...
 import sys, subprocess, json, numpy as np, wave
 src, out, hits = sys.argv[1], sys.argv[2], [float(x) for x in sys.argv[3].split(",") if x]
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
@@ -11,7 +11,7 @@ kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 12)
 rng = np.random.default_rng(1); hat = rng.standard_normal(int(0.05 * sr)) * np.exp(-np.arange(int(0.05 * sr)) / sr * 90)
 snare = rng.standard_normal(int(0.18 * sr)) * np.exp(-np.arange(int(0.18 * sr)) / sr * 25) * 0.6
 k = 0
-while k * beat < dur:
+while k * beat < dur and '--nobeat' not in sys.argv:
     t = k * beat; add(t, kick * 0.9)
     if k % 2 == 1: add(t, snare)
     add(t + beat / 2, hat * 0.35); k += 1
