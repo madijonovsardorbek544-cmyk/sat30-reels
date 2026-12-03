@@ -8,7 +8,24 @@
         "title": "Scary SAT Exponents Vanish in Desmos 🤯 Desmos Trick #8",
         "text": "Desmos Trick #8: pick any a, b bigger than 87, type q(639) ~ h and q(−621) ~ k. Desmos shows h = k because 639 and −621 are both 630 away from 9. So h − k = 0, and 9(−639)^0 + 621(9)^0 = 9 + 621 = 630.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
       },
-      "done": {"instagram": true, "facebook": true, "youtube": false}
+      "done": {
+        "instagram": true,
+        "facebook": true,
+        "youtube": false
+      }
+    },
+    {
+      "name": "Desmos Trick #9 (YouTube only; IG/FB scheduled Dec 8 13:00)",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/023c-desmos-trick-9-final.mp4",
+      "youtube": {
+        "title": "SAT Circle Radius With ONE Triangle 🔺 Desmos Trick #9",
+        "text": "Desmos Trick #9: the radius goes from the middle of the circle to its edge. (0, 26) is on the edge, so draw a triangle from the center (28, 5): walk left 28, walk up 21. Triangle rule: 28x28 + 21x21 = 784 + 441 = 1225, and 35x35 = 1225. Radius = 35, answer A.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
+      },
+      "done": {
+        "instagram": true,
+        "facebook": true,
+        "youtube": false
+      }
     }
   ]
 }
