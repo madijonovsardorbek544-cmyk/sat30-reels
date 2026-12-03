@@ -20,8 +20,8 @@ for h in hits: add(h, boom)
 y = y / max(1e-6, np.abs(y).max()) * 0.9
 with wave.open("/tmp/beat.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((y * 32767).astype(np.int16).tobytes())
-fc = ("[1:a]volume=0.9[b];[0:a]asplit[v][sc];[b][sc]sidechaincompress=threshold=0.06:ratio=4:attack=20:release=300[bd];"
-      "[v][bd]amix=inputs=2:normalize=0[a]")
+fc = ("[1:a]volume=1.4[b];[0:a]asplit[v][sc];[b][sc]sidechaincompress=threshold=0.06:ratio=4:attack=20:release=300[bd];"
+      "[v][bd]amix=inputs=2:normalize=0,loudnorm=I=-13:TP=-1:LRA=9[a]")
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", "/tmp/beat.wav", "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
-                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out], check=True)
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", out], check=True)
 print("ok", out)
