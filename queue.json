@@ -3,7 +3,7 @@
   "items": [
     {
       "name": "Desmos Trick #8 (YouTube only; IG/FB already scheduled Dec 7 19:30)",
-      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/022b-desmos-trick-8-your-method.mp4",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/108-desmos-trick-8-v2.mp4",
       "youtube": {
         "title": "Scary SAT Exponents Vanish in Desmos 🤯 Desmos Trick #8",
         "text": "Desmos Trick #8: pick any a, b bigger than 87, type q(639) ~ h and q(−621) ~ k. Desmos shows h = k because 639 and −621 are both 630 away from 9. So h − k = 0, and 9(−639)^0 + 621(9)^0 = 9 + 621 = 630.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
@@ -12,16 +12,11 @@
         "instagram": true,
         "facebook": true,
         "youtube": true
-      },
-      "hold": {
-        "instagram": true,
-        "facebook": true,
-        "youtube": false
       }
     },
     {
       "name": "Desmos Trick #9 (YouTube only; IG/FB scheduled Dec 8 13:00)",
-      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/023c-desmos-trick-9-final.mp4",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/109-desmos-trick-9-v2.mp4",
       "youtube": {
         "title": "SAT Circle Radius With ONE Triangle 🔺 Desmos Trick #9",
         "text": "Desmos Trick #9: the radius goes from the middle of the circle to its edge. (0, 26) is on the edge, so draw a triangle from the center (28, 5): walk left 28, walk up 21. Triangle rule: 28x28 + 21x21 = 784 + 441 = 1225, and 35x35 = 1225. Radius = 35, answer A.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
@@ -29,17 +24,12 @@
       "done": {
         "instagram": true,
         "facebook": true,
-        "youtube": true
-      },
-      "hold": {
-        "instagram": true,
-        "facebook": true,
         "youtube": false
       }
     },
     {
       "name": "Desmos Trick #10 (YouTube only; IG/FB scheduled Dec 8 19:30)",
-      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/024b-desmos-trick-10-final.mp4",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/110-desmos-trick-10-v2.mp4",
       "youtube": {
         "title": "SAT Parabola Table Solved With ONE Desmos Trick 🤯 Desmos Trick #10",
         "text": "Desmos Trick #10: type the table, pick Quadratic Regression, Desmos finds f(x) = -3x^2 + 66x - 357 (R^2 = 1, it hits every point). Then type f(k) ~ k - 7 with the tilde, and Desmos finds k = 10. Check: f(10) = 3 and 10 - 7 = 3. The curve and the line cross twice (10 and 11.67), but k must be a whole number, so k = 10.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
@@ -47,17 +37,12 @@
       "done": {
         "instagram": true,
         "facebook": true,
-        "youtube": true
-      },
-      "hold": {
-        "instagram": true,
-        "facebook": true,
         "youtube": false
       }
     },
     {
       "name": "Desmos Trick #11 (all channels; first free slot, planned Dec 9 13:00)",
-      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/025b-desmos-trick-11-move-the-flat-spot.mp4",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/111-desmos-trick-11-v2.mp4",
       "instagram": {
         "text": "Scary cubic? Just MOVE the flat spot 🧩 Desmos Trick #11\n\nf(x) = −x³ has a flat spot at (0, 0). In g(x) = a·f(x − b) + c, b and c just MOVE it.\nThe graph's flat spot is at (−8, 12) → b = −8, c = 12 ✅\nDesmos: g(−14) ~ 18 → a = 1/36 → a·b·c = −8/3\n\nDid you get −8/3? Comment YES 👇\nFollow @sat30.uz — Desmos Trick #12 unlocks tomorrow!\n\nPractice: sat-platform.onrender.com\n\n#sat #satmath #desmos #digitalsat #satprep #math"
       },
@@ -69,13 +54,8 @@
         "text": "Desmos Trick #11: f(x) = -x^3 has a flat spot at (0, 0). In g(x) = a*f(x - b) + c, b and c just move it. The graph's flat spot is at (-8, 12), so b = -8 and c = 12. Then g(-14) ~ 18 in Desmos gives a = 1/36, so a*b*c = -8/3.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
       },
       "done": {
-        "instagram": true,
-        "facebook": true,
-        "youtube": true
-      },
-      "hold": {
         "instagram": false,
-        "facebook": false,
+        "facebook": true,
         "youtube": false
       }
     }
