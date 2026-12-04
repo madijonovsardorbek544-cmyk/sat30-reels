@@ -11,6 +11,11 @@
       "done": {
         "instagram": true,
         "facebook": true,
+        "youtube": true
+      },
+      "hold": {
+        "instagram": true,
+        "facebook": true,
         "youtube": false
       }
     },
@@ -24,6 +29,11 @@
       "done": {
         "instagram": true,
         "facebook": true,
+        "youtube": true
+      },
+      "hold": {
+        "instagram": true,
+        "facebook": true,
         "youtube": false
       }
     },
@@ -35,6 +45,11 @@
         "text": "Desmos Trick #10: type the table, pick Quadratic Regression, Desmos finds f(x) = -3x^2 + 66x - 357 (R^2 = 1, it hits every point). Then type f(k) ~ k - 7 with the tilde, and Desmos finds k = 10. Check: f(10) = 3 and 10 - 7 = 3. The curve and the line cross twice (10 and 11.67), but k must be a whole number, so k = 10.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
       },
       "done": {
+        "instagram": true,
+        "facebook": true,
+        "youtube": true
+      },
+      "hold": {
         "instagram": true,
         "facebook": true,
         "youtube": false
@@ -54,6 +69,11 @@
         "text": "Desmos Trick #11: f(x) = -x^3 has a flat spot at (0, 0). In g(x) = a*f(x - b) + c, b and c just move it. The graph's flat spot is at (-8, 12), so b = -8 and c = 12. Then g(-14) ~ 18 in Desmos gives a = 1/36, so a*b*c = -8/3.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
       },
       "done": {
+        "instagram": true,
+        "facebook": true,
+        "youtube": true
+      },
+      "hold": {
         "instagram": false,
         "facebook": false,
         "youtube": false
