@@ -39,6 +39,25 @@
         "facebook": true,
         "youtube": false
       }
+    },
+    {
+      "name": "Desmos Trick #11 (all channels; first free slot, planned Dec 9 13:00)",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/025b-desmos-trick-11-move-the-flat-spot.mp4",
+      "instagram": {
+        "text": "Scary cubic? Just MOVE the flat spot 🧩 Desmos Trick #11\n\nf(x) = −x³ has a flat spot at (0, 0). In g(x) = a·f(x − b) + c, b and c just MOVE it.\nThe graph's flat spot is at (−8, 12) → b = −8, c = 12 ✅\nDesmos: g(−14) ~ 18 → a = 1/36 → a·b·c = −8/3\n\nDid you get −8/3? Comment YES 👇\nFollow @sat30.uz — Desmos Trick #12 unlocks tomorrow!\n\nPractice: sat-platform.onrender.com\n\n#sat #satmath #desmos #digitalsat #satprep #math"
+      },
+      "facebook": {
+        "text": "Scary cubic? Just MOVE the flat spot 🧩 Desmos Trick #11\n\nQuestion: The function f is defined by f(x) = −x³. The function g is defined by g(x) = a·f(x − b) + c, where a, b, and c are constants. The graph of y = g(x) is shown. What is the value of a·b·c?\n\nStep by step:\n1️⃣ f(x) = −x³ has a flat spot right in the middle, at (0, 0).\n2️⃣ The secret: b and c just MOVE that flat spot. b moves it left or right, c moves it up or down.\n3️⃣ In the picture, the flat spot is at (−8, 12). It moved left 8 → b = −8. It moved up 12 → c = 12.\n4️⃣ Only a is left. In Desmos type b = −8 and c = 12, then g(−14) ~ 18 (the other point on the graph).\n5️⃣ Desmos says a = 0.0277… = 1/36.\n6️⃣ a·b·c = (1/36)(−8)(12) = −8/3 ✅\n7️⃣ Check: the curve goes through both points and is flat at −8.\n\nAnswer: −8/3\n\nDid you get it? Comment YES 👇\nFollow for Desmos Trick #12 tomorrow!\nPractice more: sat-platform.onrender.com\n\n#sat #satmath #desmos #digitalsat #satprep"
+      },
+      "youtube": {
+        "title": "Scary SAT Cubic? Just MOVE the Flat Spot 🧩 Desmos Trick #11",
+        "text": "Desmos Trick #11: f(x) = -x^3 has a flat spot at (0, 0). In g(x) = a*f(x - b) + c, b and c just move it. The graph's flat spot is at (-8, 12), so b = -8 and c = 12. Then g(-14) ~ 18 in Desmos gives a = 1/36, so a*b*c = -8/3.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
+      },
+      "done": {
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
     }
   ]
 }
