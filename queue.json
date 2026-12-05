@@ -58,6 +58,18 @@
         "facebook": true,
         "youtube": false
       }
+    },
+    {
+      "name": "Submersible negative-time reel (Instagram re-post; failed Dec 3 when Instagram was disconnected)",
+      "video": "https://raw.githubusercontent.com/madijonovsardorbek544-cmyk/sat30-reels/main/reels/014a-submersible-negative-time-trap.mp4",
+      "instagram": {
+        "text": "Looks easy? It's a trap 😳 Most students get stuck on −19.\n\ng(x) = −(1/55)(x + 19)(x − 35) is the depth of a submersible. How many minutes until it reaches the surface? Watch what one tiny Desmos bracket does 👀\n\nComment your answer 👇\n\nSave it for test day 📌 Follow @sat30.uz for a new SAT lesson every day.\nFree practice: sat-platform.onrender.com\n\n#sat #satmath #digitalsat #desmos #satprep #quadratics #satmathtricks"
+      },
+      "done": {
+        "instagram": false,
+        "facebook": true,
+        "youtube": true
+      }
     }
   ]
 }
