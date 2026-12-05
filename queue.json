@@ -54,7 +54,7 @@
         "text": "Desmos Trick #11: f(x) = -x^3 has a flat spot at (0, 0). In g(x) = a*f(x - b) + c, b and c just move it. The graph's flat spot is at (-8, 12), so b = -8 and c = 12. Then g(-14) ~ 18 in Desmos gives a = 1/36, so a*b*c = -8/3.\n\nNew Desmos trick every day. Practice: sat-platform.onrender.com\n\n#shorts #sat #satmath #desmos #digitalsat"
       },
       "done": {
-        "instagram": true,
+        "instagram": false,
         "facebook": true,
         "youtube": false
       }
