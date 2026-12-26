@@ -11,6 +11,9 @@ import cfg
 SEG = HERE + "/seg"
 INK = (10, 8, 24); CYAN = (40, 225, 255); VIOLET = (125, 95, 255); PINK = (255, 70, 165)
 ORANGE = (255, 175, 60); GREEN = (60, 230, 140); YELLOW = (255, 225, 90); WHITE = (255, 255, 255); PAPER = (249, 248, 243)
+if getattr(cfg, "PREMIUM", False):  # midnight navy + gold look: every accent becomes navy/gold
+    INK = (6, 12, 32); GOLD = (232, 192, 96)
+    CYAN = (246, 222, 160); VIOLET = (40, 70, 150); PINK = GOLD; ORANGE = (214, 168, 70); YELLOW = GOLD
 COL = dict(CYAN=CYAN, PINK=PINK, ORANGE=ORANGE, GREEN=GREEN, YELLOW=YELLOW, WHITE=WHITE, VIOLET=VIOLET)
 F_BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 F_XB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
@@ -57,7 +60,8 @@ def make_bg():
     TH = {"violet": (VIOLET, PINK, CYAN, ORANGE), "teal": ((20, 160, 170), (40, 90, 220), (120, 255, 200), VIOLET),
           "sunset": ((230, 90, 60), (200, 40, 120), ORANGE, VIOLET), "ocean": ((30, 90, 230), (20, 170, 220), CYAN, PINK),
           "ember": ((200, 60, 30), ORANGE, (255, 200, 80), VIOLET), "forest": ((30, 150, 80), (20, 110, 150), GREEN, ORANGE),
-          "crimson": ((190, 20, 60), VIOLET, PINK, ORANGE)}[getattr(cfg, "THEME", "violet")]
+          "crimson": ((190, 20, 60), VIOLET, PINK, ORANGE),
+          "navy": ((30, 60, 140), (18, 40, 100), (60, 95, 180), (150, 120, 50))}[getattr(cfg, "THEME", "violet")]
     for (cx, cy, r, col, s) in [(160, 330, 900, TH[0], 0.55), (980, 1500, 1000, TH[1], 0.40), (900, 260, 650, TH[2], 0.22), (200, 1700, 700, TH[3], 0.16)]:
         base += radial(W, H, cx, cy, r, col, s) * 0.55
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -220,7 +224,7 @@ def hook_extra(frame, t):
     st = getattr(cfg, "HOOK_STYLE", "pop"); p2, end = C["hook2"], C["hook_end"]
     if st == "countdown" and p2 <= t < end:
         seg = (end - p2) / 3; k = min(2, int((t - p2) / seg)); n = 3 - k; lt = (t - p2 - k * seg) / seg
-        f = font(F_BLACK, 230); s = str(n); col = [GREEN, YELLOW, PINK][k]
+        f = font(F_BLACK, 230); s = str(n); col = [GREEN, YELLOW, PINK][k] if not getattr(cfg, "PREMIUM", False) else [WHITE, YELLOW, WHITE][k]
         tmp = Image.new("RGBA", (400, 320), (0, 0, 0, 0)); ImageDraw.Draw(tmp).text((200, 160), s, font=f, fill=col + (255,), anchor="mm")
         tmp = Image.alpha_composite(tmp.filter(ImageFilter.GaussianBlur(16)), tmp); sc = 1.35 - 0.35 * ease_out(min(1, lt / 0.3))
         tmp = tmp.resize((int(400 * sc), int(320 * sc)), Image.LANCZOS); a = tmp.getchannel("A").point(lambda v: int(v * max(0, 1 - max(0, lt - 0.75) / 0.25))); tmp.putalpha(a)
